@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Angielski w pracy – Magazyn i stanowiska</title>
+  <style>
+    :root {
+      --bg: #020617;
+      --card: #020617;
+      --accent: #f97316;
+      --accent-soft: rgba(249, 115, 22, 0.18);
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --border: #111827;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+      background: radial-gradient(circle at top, #111827, #000000);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .page {
+      width: 100%;
+      max-width: 960px;
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.97), #020617);
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85);
+      padding: 20px 18px 24px;
+    }
+
+    @media (min-width: 640px) {
+      .page {
+        padding: 28px 28px 32px;
+      }
+    }
+
+    header {
+      margin-bottom: 20px;
+    }
+
+    .badge {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      padding: 2px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      color: var(--muted);
+    }
+
+    h1 {
+      font-size: 1.5rem;
+      margin: 8px 0 4px;
+    }
+
+    .subtitle {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    @media (min-width: 768px) {
+      .grid {
+        grid-template-columns: 3fr 2fr;
+      }
+    }
+
+    .card {
+      background: radial-gradient(circle at top left, var(--accent-soft), transparent 60%),
+        var(--card);
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      padding: 14px 14px 16px;
+    }
+
+    .card h2 {
+      font-size: 1rem;
+      margin: 0 0 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .card h2 span {
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .table-wrapper {
+      overflow-x: auto;
+      margin-top: 6px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      min-width: 320px;
+    }
+
+    thead {
+      background: rgba(15, 23, 42, 0.9);
+    }
+
+    th,
+    td {
+      padding: 6px 8px;
+      border-bottom: 1px solid rgba(31, 41, 55, 0.85);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      font-weight: 600;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+
+    tbody tr:nth-child(even) {
+      background: rgba(15, 23, 42, 0.65);
+    }
+
+    .pl {
+      font-weight: 600;
+    }
+
+    .en {
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .note {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .examples {
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+
+    .examples p {
+      margin: 0 0 8px;
+    }
+
+    .en-sentence {
+      color: #f9fafb;
+      font-weight: 500;
+    }
+
+    .pl-sentence {
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    footer {
+      margin-top: 18px;
+      text-align: right;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    footer span {
+      color: var(--accent);
+    }
+    nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    nav li {
+      margin: 0;
+    }
+
+    nav a {
+      display: inline-block;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      text-decoration: none;
+      font-size: 0.8rem;
+      color: var(--muted);
+      background: rgba(15, 23, 42, 0.85);
+      transition: background 0.12s ease-out, color 0.12s ease-out,
+        border-color 0.12s ease-out, transform 0.08s ease-out;
+      white-space: nowrap;
+    }
+
+    nav a:hover,
+    nav a:focus-visible {
+      color: var(--text);
+      border-color: var(--accent);
+      background: radial-gradient(circle at top, var(--accent-soft), #020617);
+      transform: translateY(-1px);
+      outline: none;
+    }
+
+    @media (max-width: 480px) {
+      nav ul {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      nav a {
+        width: 100%;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header>
+      <div class="badge">Angielski w fabryce plastiku</div>
+      <h1>Magazyn, wózek widłowy i kierownik</h1>
+      <p class="subtitle">
+        Słownictwo dla wózkowego, magazyniera i przełożonych.
+      </p>
+    </header>
+
+    <section class="grid">
+      <article class="card">
+        <h2>
+          Stanowiska i magazyn
+          <span>PL → EN</span>
+        </h2>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Polski</th>
+                <th>Angielski</th>
+                <th>Uwagi</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="pl">wózkowy / operator wózka widłowego</td>
+                <td class="en">forklift operator</td>
+                <td class="note"></td>
+              </tr>
+              <tr>
+                <td class="pl">wózek widłowy</td>
+                <td class="en">forklift</td>
+                <td class="note"></td>
+              </tr>
+              <tr>
+                <td class="pl">ręczny paleciak</td>
+                <td class="en">pallet jack</td>
+                <td class="note"></td>
+              </tr>
+              <tr>
+                <td class="pl">magazynier</td>
+                <td class="en">warehouse worker</td>
+                <td class="note"></td>
+              </tr>
+              <tr>
+                <td class="pl">pracownik produkcji</td>
+                <td class="en">production worker</td>
+                <td class="note"></td>
+              </tr>
+              <tr>
+                <td class="pl">kierownik</td>
+                <td class="en">manager / supervisor</td>
+                <td class="note">zależnie od poziomu</td>
+              </tr>
+              <tr>
+                <td class="pl">kierownik zmiany</td>
+                <td class="en">shift supervisor</td>
+                <td class="note"></td>
+              </tr>
+              <tr>
+                <td class="pl">brygadzista</td>
+                <td class="en">foreman / team leader</td>
+                <td class="note"></td>
+              </tr>
+              <tr>
+                <td class="pl">magazyn</td>
+                <td class="en">warehouse</td>
+                <td class="note"></td>
+              </tr>
+              <tr>
+                <td class="pl">regał / stojak</td>
+                <td class="en">shelf / rack</td>
+                <td class="note"></td>
+              </tr>
+              <tr>
+                <td class="pl">miejsce paletowe</td>
+                <td class="en">pallet space</td>
+                <td class="note"></td>
+              </tr>
+              <tr>
+                <td class="pl">strefa przyjęć</td>
+                <td class="en">receiving area</td>
+                <td class="note"></td>
+              </tr>
+              <tr>
+                <td class="pl">strefa wysyłek</td>
+                <td class="en">shipping area</td>
+                <td class="note"></td>
+              </tr>
+              <tr>
+                <td class="pl">załadunek</td>
+                <td class="en">loading</td>
+                <td class="note"></td>
+              </tr>
+              <tr>
+                <td class="pl">rozładunek</td>
+                <td class="en">unloading</td>
+                <td class="note"></td>
+              </tr>
+              <tr>
+                <td class="pl">rampa załadunkowa</td>
+                <td class="en">loading ramp</td>
+                <td class="note"></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="card">
+        <h2>
+          Zdania dla wózkowego i magazynu
+          <span>EN + PL</span>
+        </h2>
+        <div class="examples">
+          <p>
+            <span class="en-sentence">I’m the forklift operator.</span><br />
+            <span class="pl-sentence">Jestem operatorem wózka widłowego.</span>
+          </p>
+          <p>
+            <span class="en-sentence">Where should I put this pallet?</span><br />
+            <span class="pl-sentence">Gdzie mam postawić tę paletę?</span>
+          </p>
+          <p>
+            <span class="en-sentence">I’m going to the warehouse.</span><br />
+            <span class="pl-sentence">Idę do magazynu.</span>
+          </p>
+          <p>
+            <span class="en-sentence">Load this onto the truck.</span><br />
+            <span class="pl-sentence">Załaduj to na ciężarówkę.</span>
+          </p>
+          <p>
+            <span class="en-sentence">We need to unload the delivery.</span><br />
+            <span class="pl-sentence">Musimy rozładować dostawę.</span>
+          </p>
+          <p>
+            <span class="en-sentence">The supervisor wants these boxes here.</span><br />
+            <span class="pl-sentence">Kierownik chce, żeby te kartony były tutaj.</span>
+          </p>
+          <p>
+            <span class="en-sentence">Be careful, the pallet is damaged.</span><br />
+            <span class="pl-sentence">Uważaj, paleta jest uszkodzona.</span>
+          </p>
+        </div>
+      </article>
+    </section>
+
+    <footer>
+      <span>Tip:</span> Możesz wydrukować tę stronę i trzymać w szafce w pracy.
+    </footer>
+    <nav><ul>
+      <li><a href="index.html">Wróć do strony głównej</a></li>
+      <li><a href="materials-packaging.html">Materiały i opakowania</a></li>
+      <li><a href="production-grinder.html">Produkcja i młynek</a></li>
+      <li><a href="waste-scrap-regrind.html">Odpady, scrap i regrind</a></li>
+    </ul></nav>
+  </main>
+</body>
+</html>

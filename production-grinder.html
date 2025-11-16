@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Angielski w pracy – Produkcja i młynek</title>
+  <style>
+    :root {
+      --bg: #020617;
+      --card: #020617;
+      --card-alt: #030712;
+      --accent: #22c55e;
+      --accent-soft: rgba(34, 197, 94, 0.15);
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --border: #111827;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+      background: radial-gradient(circle at top, #111827, #000000);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .page {
+      width: 100%;
+      max-width: 960px;
+      background: linear-gradient(145deg, rgba(2, 6, 23, 0.96), #000000);
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8);
+      padding: 20px 18px 24px;
+    }
+
+    @media (min-width: 640px) {
+      .page {
+        padding: 28px 28px 32px;
+      }
+    }
+
+    header {
+      margin-bottom: 20px;
+    }
+
+    .badge {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      padding: 2px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      color: var(--muted);
+    }
+
+    h1 {
+      font-size: 1.5rem;
+      margin: 8px 0 4px;
+    }
+
+    .subtitle {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    @media (min-width: 768px) {
+      .grid {
+        grid-template-columns: 3fr 2fr;
+      }
+    }
+
+    .card {
+      background: radial-gradient(circle at top left, var(--accent-soft), transparent 60%),
+        var(--card);
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      padding: 14px 14px 16px;
+    }
+
+    .card-alt {
+      background: radial-gradient(circle at top right, var(--accent-soft), transparent 60%),
+        var(--card-alt);
+    }
+
+    .card h2 {
+      font-size: 1rem;
+      margin: 0 0 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .card h2 span {
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .table-wrapper {
+      overflow-x: auto;
+      margin-top: 6px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      min-width: 320px;
+    }
+
+    thead {
+      background: rgba(15, 23, 42, 0.9);
+    }
+
+    th,
+    td {
+      padding: 6px 8px;
+      border-bottom: 1px solid rgba(31, 41, 55, 0.8);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      font-weight: 600;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+
+    tbody tr:nth-child(even) {
+      background: rgba(15, 23, 42, 0.65);
+    }
+
+    .pl {
+      font-weight: 600;
+    }
+
+    .en {
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .note {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .examples {
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+
+    .examples p {
+      margin: 0 0 8px;
+    }
+
+    .en-sentence {
+      color: #f9fafb;
+      font-weight: 500;
+    }
+
+    .pl-sentence {
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    footer {
+      margin-top: 18px;
+      text-align: right;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    footer span {
+      color: var(--accent);
+    }
+    nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    nav li {
+      margin: 0;
+    }
+
+    nav a {
+      display: inline-block;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      text-decoration: none;
+      font-size: 0.8rem;
+      color: var(--muted);
+      background: rgba(15, 23, 42, 0.85);
+      transition: background 0.12s ease-out, color 0.12s ease-out,
+        border-color 0.12s ease-out, transform 0.08s ease-out;
+      white-space: nowrap;
+    }
+
+    nav a:hover,
+    nav a:focus-visible {
+      color: var(--text);
+      border-color: var(--accent);
+      background: radial-gradient(circle at top, var(--accent-soft), #020617);
+      transform: translateY(-1px);
+      outline: none;
+    }
+
+    @media (max-width: 480px) {
+      nav ul {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      nav a {
+        width: 100%;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header>
+      <div class="badge">Angielski w fabryce plastiku</div>
+      <h1>Produkcja, młynek i tworzywo</h1>
+      <p class="subtitle">
+        Słownictwo dla pracy przy młynku, granulacie, przemiale i linii produkcyjnej.
+      </p>
+    </header>
+
+    <section class="grid">
+      <article class="card">
+        <h2>
+          Tworzywa i sprzęt
+          <span>PL → EN</span>
+        </h2>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Polski</th>
+                <th>Angielski</th>
+                <th>Uwagi</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="pl">tworzywo (sztuczne)</td>
+                <td class="en">plastic / plastic material</td>
+                <td class="note">najczęściej po prostu „plastic”</td>
+              </tr>
+              <tr>
+                <td class="pl">granulat</td>
+                <td class="en">granules / pellets</td>
+                <td class="note"></td>
+              </tr>
+              <tr>
+                <td class="pl">młynek / rozdrabniarka</td>
+                <td class="en">grinder</td>
+                <td class="note"></td>
+              </tr>
+              <tr>
+                <td class="pl">mielenie</td>
+                <td class="en">grinding</td>
+                <td class="note"></td>
+              </tr>
+              <tr>
+                <td class="pl">odpad produkcyjny</td>
+                <td class="en">scrap</td>
+                <td class="note">to, co trafia do młynka</td>
+              </tr>
+              <tr>
+                <td class="pl">czysty odpad</td>
+                <td class="en">clean scrap</td>
+                <td class="note"></td>
+              </tr>
+              <tr>
+                <td class="pl">zanieczyszczony odpad</td>
+                <td class="en">contaminated scrap</td>
+                <td class="note"></td>
+              </tr>
+              <tr>
+                <td class="pl">przemiał / regenerat</td>
+                <td class="en">regrind</td>
+                <td class="note">zmielony odpad produkcyjny</td>
+              </tr>
+              <tr>
+                <td class="pl">regranulat</td>
+                <td class="en">regranulate</td>
+                <td class="note">materiał po regranulacji</td>
+              </tr>
+              <tr>
+                <td class="pl">tworzywo pierwotne</td>
+                <td class="en">virgin material</td>
+                <td class="note"></td>
+              </tr>
+              <tr>
+                <td class="pl">wtryskarka</td>
+                <td class="en">injection molding machine</td>
+                <td class="note"></td>
+              </tr>
+              <tr>
+                <td class="pl">forma</td>
+                <td class="en">mold</td>
+                <td class="note">US pisownia: mold</td>
+              </tr>
+              <tr>
+                <td class="pl">linia produkcyjna</td>
+                <td class="en">production line</td>
+                <td class="note"></td>
+              </tr>
+              <tr>
+                <td class="pl">zasyp (wtryskarki)</td>
+                <td class="en">hopper</td>
+                <td class="note"></td>
+              </tr>
+              <tr>
+                <td class="pl">waga (urządzenie)</td>
+                <td class="en">scale</td>
+                <td class="note">np. industrial scale, platform scale</td>
+              </tr>
+              <tr>
+                <td class="pl">waga/masa tworzywa</td>
+                <td class="en">weight of the material</td>
+                <td class="note">„weight”, nie „scale”</td>
+              </tr>
+              <tr>
+                <td class="pl">ważyć</td>
+                <td class="en">to weigh</td>
+                <td class="note"></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="card card-alt">
+        <h2>
+          Zdania dla pracującego przy młynku
+          <span>EN + PL</span>
+        </h2>
+        <div class="examples">
+          <p>
+            <span class="en-sentence">I’m grinding the scrap now.</span><br />
+            <span class="pl-sentence">Mielę teraz odpad.</span>
+          </p>
+          <p>
+            <span class="en-sentence">Put the scrap into the grinder.</span><br />
+            <span class="pl-sentence">Wrzuć odpad do młynka.</span>
+          </p>
+          <p>
+            <span class="en-sentence">This regrind goes to the octabin.</span><br />
+            <span class="pl-sentence">Ten przemiał idzie do oktabiny.</span>
+          </p>
+          <p>
+            <span class="en-sentence">Do we mix this regrind with virgin material?</span><br />
+            <span class="pl-sentence">Czy mieszamy ten przemiał z tworzywem pierwotnym?</span>
+          </p>
+          <p>
+            <span class="en-sentence">The grinder is jammed.</span><br />
+            <span class="pl-sentence">Młynek się zaciął / zapchał.</span>
+          </p>
+          <p>
+            <span class="en-sentence">The weight of this material is 23 kilos.</span><br />
+            <span class="pl-sentence">Waga tego tworzywa to 23 kg.</span>
+          </p>
+          <p>
+            <span class="en-sentence">Put the bag on the scale.</span><br />
+            <span class="pl-sentence">Połóż worek na wadze.</span>
+          </p>
+        </div>
+      </article>
+    </section>
+
+    <footer>
+      <span>Tip:</span> Te zdania możesz powtarzać na głos w drodze do pracy.
+    </footer>
+    <nav><ul>
+      <li><a href="index.html">Wróć do strony głównej</a></li>
+      <li><a href="materials-packaging.html">Materiały i opakowania</a></li>
+      <li><a href="warehouse-roles.html">Magazyn i stanowiska</a></li>
+      <li><a href="waste-scrap-regrind.html">Odpady, scrap i regrind</a></li>
+    </ul></nav>
+  </main>
+</body>
+</html>

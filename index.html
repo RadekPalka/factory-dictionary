@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Angielski w fabryce plastiku – Spis treści</title>
+  <style>
+    :root {
+      --bg: #020617;
+      --card: #020617;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.15);
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --border: #111827;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+      background: radial-gradient(circle at top, #1f2937, #020617);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .page {
+      width: 100%;
+      max-width: 960px;
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.96), #020617);
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8);
+      padding: 24px 18px 26px;
+    }
+
+    @media (min-width: 640px) {
+      .page {
+        padding: 30px 30px 32px;
+      }
+    }
+
+    header {
+      margin-bottom: 20px;
+    }
+
+    .badge {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      padding: 2px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      color: var(--muted);
+    }
+
+    h1 {
+      font-size: 1.7rem;
+      margin: 8px 0 4px;
+    }
+
+    .subtitle {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-top: 22px;
+    }
+
+    @media (min-width: 640px) {
+      .grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .card-link {
+      position: relative;
+      display: block;
+      padding: 14px 14px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: radial-gradient(circle at top left, var(--accent-soft), transparent 55%),
+        var(--card);
+      text-decoration: none;
+      color: var(--text);
+      transition: transform 0.12s ease-out, box-shadow 0.12s ease-out,
+        border-color 0.12s ease-out, background 0.12s ease-out;
+    }
+
+    .card-link:hover,
+    .card-link:focus-visible {
+      transform: translateY(-2px);
+      border-color: rgba(56, 189, 248, 0.75);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.7);
+      outline: none;
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin: 0 0 4px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .card-pill {
+      font-size: 0.7rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      white-space: nowrap;
+    }
+
+    .card-desc {
+      margin: 0;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .arrow {
+      font-size: 1rem;
+      opacity: 0.85;
+    }
+
+    footer {
+      margin-top: 20px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-note {
+      max-width: 320px;
+    }
+
+    .footer-small {
+      opacity: 0.8;
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header>
+      <div class="badge">Angielski w fabryce plastiku</div>
+      <h1>Spis treści – słownictwo</h1>
+      <p class="subtitle">
+        Wybierz kategorię i otwórz listę słówek oraz przykładowe zdania.
+      </p>
+    </header>
+
+    <section class="grid">
+      <a class="card-link" href="materials-packaging.html">
+        <div class="card-title">
+          <span>Materiał i opakowania</span>
+          <span class="card-pill">palety, kartony, taśma</span>
+        </div>
+        <p class="card-desc">
+          Paleta, karton (mały/duży), taśma klejąca i pakowa, worki, folia stretch, oktabina,
+          podstawowe zwroty przy pakowaniu.
+        </p>
+      </a>
+
+      <a class="card-link" href="production-grinder.html">
+        <div class="card-title">
+          <span>Produkcja i młynek</span>
+          <span class="card-pill">grinder, regrind</span>
+        </div>
+        <p class="card-desc">
+          Tworzywo, granulat, młynek, scrap, regrind, virgin material, wtryskarka, hopper,
+          waga (scale) i masa (weight).
+        </p>
+      </a>
+
+      <a class="card-link" href="warehouse-roles.html">
+        <div class="card-title">
+          <span>Magazyn i stanowiska</span>
+          <span class="card-pill">forklift, warehouse</span>
+        </div>
+        <p class="card-desc">
+          Wózkowy (forklift operator), magazynier, kierownik, magazyn, regały, strefa przyjęć
+          i wysyłek, załadunek/rozładunek.
+        </p>
+      </a>
+
+      <a class="card-link" href="waste-scrap-regrind.html">
+        <div class="card-title">
+          <span>Odpady, scrap i regrind</span>
+          <span class="card-pill">waste vs scrap</span>
+        </div>
+        <p class="card-desc">
+          Różnica między waste (odpad ogólnie), scrap (odpad produkcyjny) i regrind (przemiał),
+          oraz typowe zdania z hali.
+        </p>
+      </a>
+    </section>
+
+    <footer>
+      <div class="footer-note">
+        Otwórz ten plik w przeglądarce i kliknij w wybraną kategorię,
+        żeby przejść do listy słówek.
+      </div>
+      <div class="footer-small">
+        Możesz dodać stronę do ekranu głównego w telefonie.
+      </div>
+    </footer>
+  </main>
+</body>
+</html>

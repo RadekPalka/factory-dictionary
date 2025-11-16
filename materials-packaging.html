@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Angielski w pracy – Materiały i opakowania</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #111827;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.15);
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --border: #1f2937;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+      background: radial-gradient(circle at top, #1f2937, #020617);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .page {
+      width: 100%;
+      max-width: 960px;
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.95), #020617);
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7);
+      padding: 20px 18px 24px;
+    }
+
+    @media (min-width: 640px) {
+      .page {
+        padding: 28px 28px 32px;
+      }
+    }
+
+    header {
+      margin-bottom: 20px;
+    }
+
+    .title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      margin: 0 0 4px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .badge {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(248, 250, 252, 0.18);
+      color: var(--muted);
+    }
+
+    .subtitle {
+      margin: 4px 0 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    @media (min-width: 768px) {
+      .grid {
+        grid-template-columns: 3fr 2fr;
+      }
+    }
+
+    .card {
+      background: radial-gradient(circle at top left, var(--accent-soft), transparent 60%),
+        var(--card);
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      padding: 14px 14px 16px;
+    }
+
+    .card h2 {
+      font-size: 1rem;
+      margin: 0 0 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .card h2 span {
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .table-wrapper {
+      overflow-x: auto;
+      margin-top: 6px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      min-width: 320px;
+    }
+
+    thead {
+      background: rgba(15, 23, 42, 0.9);
+    }
+
+    th,
+    td {
+      padding: 6px 8px;
+      border-bottom: 1px solid rgba(31, 41, 55, 0.8);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      font-weight: 600;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+
+    tbody tr:nth-child(even) {
+      background: rgba(15, 23, 42, 0.65);
+    }
+
+    .pl {
+      font-weight: 600;
+    }
+
+    .en {
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .note {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .examples {
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+
+    .examples p {
+      margin: 0 0 8px;
+    }
+
+    .en-sentence {
+      color: #f9fafb;
+      font-weight: 500;
+    }
+
+    .pl-sentence {
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    footer {
+      margin-top: 18px;
+      text-align: right;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    footer span {
+      color: var(--accent);
+    }
+    nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    nav li {
+      margin: 0;
+    }
+
+    nav a {
+      display: inline-block;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      text-decoration: none;
+      font-size: 0.8rem;
+      color: var(--muted);
+      background: rgba(15, 23, 42, 0.85);
+      transition: background 0.12s ease-out, color 0.12s ease-out,
+        border-color 0.12s ease-out, transform 0.08s ease-out;
+      white-space: nowrap;
+    }
+
+    nav a:hover,
+    nav a:focus-visible {
+      color: var(--text);
+      border-color: var(--accent);
+      background: radial-gradient(circle at top, var(--accent-soft), #020617);
+      transform: translateY(-1px);
+      outline: none;
+    }
+
+    @media (max-width: 480px) {
+      nav ul {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      nav a {
+        width: 100%;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="page">
+    <header>
+      <div class="badge">Angielski w fabryce plastiku</div>
+      <h1 class="title">
+        Materiały i opakowania
+      </h1>
+      <p class="subtitle">
+        Podstawowe słownictwo: palety, kartony, taśma, worki, folia, oktabiny.
+      </p>
+    </header>
+
+    <section class="grid">
+      <article class="card">
+        <h2>
+          Słownictwo
+          <span>PL → EN</span>
+        </h2>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Polski</th>
+                <th>Angielski</th>
+                <th>Uwagi</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="pl">paleta</td>
+                <td class="en">pallet</td>
+                <td class="note">standardowa paleta transportowa</td>
+              </tr>
+              <tr>
+                <td class="pl">taśma klejąca</td>
+                <td class="en">tape / adhesive tape</td>
+                <td class="note">ogólnie „tape” wystarcza</td>
+              </tr>
+              <tr>
+                <td class="pl">taśma pakowa</td>
+                <td class="en">packing tape</td>
+                <td class="note">typowa taśma do zaklejania kartonów</td>
+              </tr>
+              <tr>
+                <td class="pl">karton (duży)</td>
+                <td class="en">large box / big carton</td>
+                <td class="note">„box” brzmi naturalniej</td>
+              </tr>
+              <tr>
+                <td class="pl">karton (mały)</td>
+                <td class="en">small box / small carton</td>
+                <td class="note"></td>
+              </tr>
+              <tr>
+                <td class="pl">folia stretch</td>
+                <td class="en">stretch film / stretch wrap</td>
+                <td class="note"></td>
+              </tr>
+              <tr>
+                <td class="pl">worek</td>
+                <td class="en">bag / sack</td>
+                <td class="note">„bag” jest najbardziej uniwersalne</td>
+              </tr>
+              <tr>
+                <td class="pl">worek z tworzywem</td>
+                <td class="en">bag of material / bag of plastic</td>
+                <td class="note"></td>
+              </tr>
+              <tr>
+                <td class="pl">oktibana / oktabina</td>
+                <td class="en">octabin</td>
+                <td class="note">branżowe słowo, takie samo jak po polsku</td>
+              </tr>
+              <tr>
+                <td class="pl">etykieta</td>
+                <td class="en">label</td>
+                <td class="note"></td>
+              </tr>
+              <tr>
+                <td class="pl">zaklejać karton</td>
+                <td class="en">to tape the box / to seal the box</td>
+                <td class="note"></td>
+              </tr>
+              <tr>
+                <td class="pl">układać na palecie</td>
+                <td class="en">to stack on the pallet</td>
+                <td class="note"></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="card">
+        <h2>
+          Przykładowe zdania
+          <span>EN + PL</span>
+        </h2>
+        <div class="examples">
+          <p>
+            <span class="en-sentence">Put the products in the large box.</span><br />
+            <span class="pl-sentence">Włóż produkty do dużego kartonu.</span>
+          </p>
+          <p>
+            <span class="en-sentence">Use the packing tape for this box.</span><br />
+            <span class="pl-sentence">Użyj taśmy pakowej do tego kartonu.</span>
+          </p>
+          <p>
+            <span class="en-sentence">We need another pallet.</span><br />
+            <span class="pl-sentence">Potrzebujemy kolejnej palety.</span>
+          </p>
+          <p>
+            <span class="en-sentence">Wrap the pallet with stretch film.</span><br />
+            <span class="pl-sentence">Owiń paletę folią stretch.</span>
+          </p>
+          <p>
+            <span class="en-sentence">This octabin is almost full.</span><br />
+            <span class="pl-sentence">Ta oktabina jest prawie pełna.</span>
+          </p>
+        </div>
+      </article>
+    </section>
+
+    <footer>
+      <span>Tip:</span> Możesz wydrukować tę stronę lub dodać ją do ekranu
+      głównego w telefonie.
+    </footer>
+    <nav>
+      <ul>
+        <li><a href="index.html">Wróć do strony głównej</a></li>
+        <li><a href="production-grinder.html">Produkcja i młynek</a></li>
+        <li><a href="warehouse-roles.html">Magazyn i stanowiska</a></li>
+        <li><a href="waste-scrap-regrind.html">Odpady, scrap i regrind</a></li>
+      </ul>
+    </nav>
+  </main>
+</body>
+
+</html>
